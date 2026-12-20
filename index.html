@@ -1,0 +1,426 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>日计划</title><style>
+*{box-sizing:border-box}body{margin:0;background:hsl(calc(228.0deg + var(--shift,0deg)) 38.46% 97.45% / 1.0);color:hsl(calc(220.0deg + var(--shift,0deg)) 24.71% 16.67% / 1.0);font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;touch-action:pan-y}main{max-width:740px;margin:auto;padding:clamp(26px,6vh,60px) 20px 140px;min-height:100vh}header,.line,.week,nav,.row{display:flex;align-items:center}header,.line{justify-content:space-between}h1{font-size:40px;letter-spacing:-2px;margin:0}h2{font-size:19px;margin:26px 4px 12px}p,small{color:hsl(calc(216.77deg + var(--shift,0deg)) 13.3% 45.69% / 1.0)}p{margin:5px 0}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0;background:transparent}button:focus-visible{outline:3px solid hsl(calc(216.92deg + var(--shift,0deg)) 74.09% 62.16% / 1.0)}button:active{opacity:.7}.soft,.chip{background:hsl(calc(216.92deg + var(--shift,0deg)) 100.0% 94.9% / 1.0);color:hsl(calc(212.93deg + var(--shift,0deg)) 83.64% 43.14% / 1.0);border-radius:11px;padding:9px 13px}.week{margin:20px 0;justify-content:space-between}.day{width:13%;display:grid;justify-items:center;gap:5px;color:hsl(calc(217.78deg + var(--shift,0deg)) 12.33% 42.94% / 1.0)}.day b{padding:7px 0;border-radius:10px;width:min(100%,50px);font-size:18px}.active b,.primary,#add{background:hsl(calc(214.59deg + var(--shift,0deg)) 90.74% 57.65% / 1.0);color:white}.progress{border-radius:19px;padding:20px 22px;background:linear-gradient(110deg,hsl(calc(212.9deg + var(--shift,0deg)) 100.0% 93.92% / 1.0),hsl(calc(216.67deg + var(--shift,0deg)) 100.0% 96.47% / 1.0));border:1px solid hsl(calc(214.05deg + var(--shift,0deg)) 78.72% 90.78% / 1.0)}.progress strong{font-size:18px}.progress small{display:block;margin:5px 0 13px}.track{height:7px;background:hsl(calc(214.74deg + var(--shift,0deg)) 61.29% 87.84% / 1.0);border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:hsl(calc(215.94deg + var(--shift,0deg)) 100.0% 63.33% / 1.0);border-radius:8px}.panel{background:white;border-radius:17px;overflow:hidden;border:1px solid hsl(calc(222.0deg + var(--shift,0deg)) 23.81% 91.76% / 1.0)}.row{gap:12px;padding:13px 16px;min-height:63px}.row+.row{border-top:1px solid hsl(calc(217.5deg + var(--shift,0deg)) 28.57% 94.51% / 1.0)}.check{border:1.6px solid hsl(calc(214.29deg + var(--shift,0deg)) 20.29% 72.94% / 1.0);border-radius:50%;width:23px;height:23px;flex:none;padding:0}.checked{background:hsl(calc(214.38deg + var(--shift,0deg)) 94.12% 60.0% / 1.0);color:white;border-color:hsl(calc(214.38deg + var(--shift,0deg)) 94.12% 60.0% / 1.0)}.edit{flex:1;min-width:0;text-align:left;padding:0;overflow-wrap:anywhere}.edit small{display:block;font-size:12px;margin-top:4px}.done{text-decoration:line-through;color:hsl(calc(214.62deg + var(--shift,0deg)) 11.21% 54.51% / 1.0)}.due{font-size:13px;color:#87612c}.fold{width:100%;text-align:left;background:hsl(calc(220.0deg + var(--shift,0deg)) 37.5% 93.73% / 1.0);border-radius:13px;margin:18px 0 6px;padding:14px}.empty{padding:22px;text-align:center;color:hsl(calc(215.56deg + var(--shift,0deg)) 10.76% 49.22% / 1.0)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);justify-content:space-around;border-top:1px solid hsl(calc(218.57deg + var(--shift,0deg)) 25.0% 89.02% / 1.0);background:hsl(calc(225.0deg + var(--shift,0deg)) 66.67% 98.82% / 0.937);backdrop-filter:blur(16px);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:2}nav button{display:grid;justify-items:center;gap:3px;font-size:12px;color:hsl(calc(216.0deg + var(--shift,0deg)) 10.29% 47.65% / 1.0)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.on{color:hsl(calc(211.96deg + var(--shift,0deg)) 80.57% 48.43% / 1.0)}#add{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:max(20px,calc((100vw - 710px)/2));width:54px;height:54px;border-radius:50%;font-size:32px;box-shadow:0 5px 16px hsl(calc(214.59deg + var(--shift,0deg)) 83.76% 54.12% / 0.251)}dialog{border:0;border-radius:22px;width:min(92%,410px);max-height:85dvh;padding:22px;color:inherit}dialog::backdrop{background:hsl(calc(212.86deg + var(--shift,0deg)) 45.65% 18.04% / 0.267);backdrop-filter:blur(3px)}dialog h2{margin:0}label{display:grid;gap:6px;margin:15px 0;color:hsl(calc(216.77deg + var(--shift,0deg)) 16.06% 37.84% / 1.0);font-size:14px}input,select{min-width:0;width:100%;padding:10px;background:hsl(calc(225.0deg + var(--shift,0deg)) 33.33% 97.65% / 1.0);border:1px solid hsl(calc(218.82deg + var(--shift,0deg)) 28.81% 88.43% / 1.0);border-radius:9px;color:inherit}.primary{padding:10px 18px;border-radius:10px}.danger{color:#b43e43}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}.grid button{padding:10px 0;border-radius:10px}.grid small{padding:8px}.grid .marked{box-shadow:inset 0 -3px hsl(calc(215.32deg + var(--shift,0deg)) 95.38% 74.51% / 1.0)}button:disabled{opacity:.45}
+
+.switch{display:flex;width:fit-content;background:hsl(calc(218.18deg + var(--shift,0deg)) 28.21% 92.35% / 1.0);border-radius:12px;padding:4px;margin:20px 0 14px}.switch button{padding:7px 22px;border-radius:9px;font-size:15px}.switch [aria-pressed=true]{color:hsl(calc(213.37deg + var(--shift,0deg)) 80.26% 45.69% / 1.0);background:white;box-shadow:0 1px 4px hsl(calc(216.82deg + var(--shift,0deg)) 37.29% 23.14% / 0.102)}.weeknav{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.weeknav button{color:hsl(calc(213.03deg + var(--shift,0deg)) 70.08% 49.8% / 1.0);font-size:26px;width:42px}.tiles,.weeklabels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weeklabels{text-align:center;color:hsl(calc(218.82deg + var(--shift,0deg)) 14.17% 47.06% / 1.0);padding:8px 0;font-size:14px}.tiles{background:white;border:1px solid hsl(calc(216.0deg + var(--shift,0deg)) 31.91% 90.78% / 1.0);border-radius:14px;overflow:hidden}.tile,.tiles>i{min-width:0;min-height:76px;border-bottom:1px solid hsl(calc(220.0deg + var(--shift,0deg)) 33.33% 94.71% / 1.0)}.tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:5px 2px;gap:2px}.tile b{align-self:center;border-radius:9px;font-size:16px;padding:3px 6px}.tile.picked{background:hsl(calc(217.5deg + var(--shift,0deg)) 100.0% 96.86% / 1.0)}.tile.picked b{background:hsl(calc(214.59deg + var(--shift,0deg)) 90.74% 57.65% / 1.0);color:white}.preview{font-size:12px;background:hsl(calc(216.52deg + var(--shift,0deg)) 100.0% 95.49% / 1.0);color:hsl(calc(211.86deg + var(--shift,0deg)) 58.55% 37.84% / 1.0);border-radius:4px;padding:1px 3px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.preview.finished{text-decoration:line-through;color:hsl(calc(215.56deg + var(--shift,0deg)) 10.67% 50.39% / 1.0);background:hsl(calc(220.0deg + var(--shift,0deg)) 23.08% 94.9% / 1.0)}.tile small{font-size:12px;padding-left:3px}.weektiles .tile{min-height:100px}#months{position:relative;height:clamp(270px,calc(100dvh - 290px),730px);overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin}#months section{padding:0 0 14px}#months h3{margin:0;padding:10px 4px;background:hsl(calc(228.0deg + var(--shift,0deg)) 38.46% 97.45% / 1.0);position:sticky;top:0;font-size:20px}h3 small{font-size:14px;font-weight:500}
+.weekboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:hsl(calc(217.5deg + var(--shift,0deg)) 33.33% 90.59% / 1.0);gap:1px;border:1px solid hsl(calc(217.5deg + var(--shift,0deg)) 33.33% 90.59% / 1.0);border-radius:16px;overflow:hidden}.weekcell{background:white;padding:10px;min-height:clamp(132px,17dvh,195px)}.datehead{font-weight:650;padding:3px 4px 10px}.minimonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.minimonth button,.minimonth small{font-size:12px;line-height:1.65;padding:0}.minimonth .highlight{background:hsl(calc(213.75deg + var(--shift,0deg)) 100.0% 93.73% / 1.0);color:hsl(calc(212.56deg + var(--shift,0deg)) 71.3% 45.1% / 1.0)}.minimonth .muted{color:hsl(calc(216.0deg + var(--shift,0deg)) 11.96% 59.02% / 1.0)}.entry{display:flex;align-items:start;gap:6px;padding:5px;background:hsl(calc(215.29deg + var(--shift,0deg)) 100.0% 96.67% / 1.0);border-radius:6px;margin:3px 0}.entry .check{width:18px;height:18px;font-size:12px}.entry .edit{font-size:14px}.weekcell:first-child{display:grid;align-content:center}
+#months{container-type:size}.monthweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:32cqh;border-top:1px solid hsl(calc(215.0deg + var(--shift,0deg)) 31.58% 92.55% / 1.0)}.monthweek.opened{min-height:95px}.monthweek .tile{border:0;gap:3px;justify-content:flex-start}.monthweek .tile b{border-radius:50%;line-height:32px;min-width:32px;text-align:center;padding:0}.monthweek .current b{background:white;color:hsl(calc(213.93deg + var(--shift,0deg)) 70.0% 47.06% / 1.0)}.monthweek .picked{border-radius:10px}.daydetail{position:relative;min-height:calc(100cqh - 185px);background:white;border-radius:18px;border:1px solid hsl(calc(216.67deg + var(--shift,0deg)) 39.13% 90.98% / 1.0);margin:6px 1px 9px;overflow:hidden}.daydetail .panel{border:0;border-radius:0;border-left:3px solid hsl(calc(214.95deg + var(--shift,0deg)) 100.0% 79.8% / 1.0)}.collapse{display:block;margin:6px 10px 3px auto;color:hsl(calc(213.4deg + var(--shift,0deg)) 40.59% 46.86% / 1.0);font-size:13px;padding:5px 9px}
+.titleline{display:flex;gap:12px;align-items:center}#views{padding:2px;margin:0;border-radius:10px;flex-shrink:0}#views[hidden]{display:none}#views button{min-width:34px;min-height:32px;padding:3px 8px;border-radius:8px;font-size:14px}header>div{min-width:0}#filter{max-width:35%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.titleline h1{white-space:nowrap}
+.week{position:sticky;top:0;z-index:1;background:hsl(calc(228.0deg + var(--shift,0deg)) 38.46% 97.45% / 1.0);padding:5px 0}.week~.panel .row{touch-action:none}.row{user-select:none;-webkit-touch-callout:none}.quickdelete{flex:none;color:#b8323e;background:#fff0f1;border-radius:7px;padding:5px 8px;font-size:13px}.moving{background:hsl(calc(216.67deg + var(--shift,0deg)) 100.0% 96.47% / 1.0)}.day.dropday b{background:hsl(calc(214.06deg + var(--shift,0deg)) 76.35% 39.8% / 1.0);color:white;outline:3px solid hsl(calc(215.29deg + var(--shift,0deg)) 100.0% 83.33% / 1.0)}
+.todayCell{background:hsl(calc(215.29deg + var(--shift,0deg)) 100.0% 96.67% / 1.0)}.daynum{position:relative;display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;border-radius:50%}.daynum.isToday{background:hsl(calc(214.48deg + var(--shift,0deg)) 73.88% 48.04% / 1.0);color:white}.daynum.unfinished{box-shadow:inset 0 0 0 1.5px #b76a0d}.daynum.scheduled:after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:hsl(calc(215.29deg + var(--shift,0deg)) 68.55% 48.63% / 1.0)}.active .daynum.scheduled:after{background:white}.active .daynum.unfinished{box-shadow:inset 0 0 0 2px #ffd18c}.minimonth .daynum{min-width:0;width:min(100%,1.65em)}.minimonth .scheduled:after{width:3px;height:3px;bottom:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.entry,.preview[data-task],.daydetail .row{touch-action:none;user-select:none;-webkit-touch-callout:none}.dropday[data-drop],.dropday[data-calday]{outline:2px solid hsl(calc(214.38deg + var(--shift,0deg)) 94.12% 60.0% / 1.0);outline-offset:-2px;background:hsl(calc(214.29deg + var(--shift,0deg)) 100.0% 94.51% / 1.0)}.metrics,.statcard{background:white;border:1px solid hsl(calc(214.29deg + var(--shift,0deg)) 29.17% 90.59% / 1.0);border-radius:16px;padding:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrics strong{display:block;color:hsl(calc(212.86deg + var(--shift,0deg)) 66.32% 37.25% / 1.0);font-size:27px}.statcard{margin:12px 0}.statcard h3{margin:0;font-size:17px}.statcard p{font-size:13px;margin:10px 0}.statcard select{width:auto;padding:5px}.heatlayout{display:flex;gap:7px}.heatlabels{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:hsl(calc(213.53deg + var(--shift,0deg)) 14.66% 45.49% / 1.0)}.heat{flex:1;display:grid;grid-template-rows:repeat(7,17px);grid-template-columns:repeat(var(--weeks),1fr);grid-auto-flow:column;gap:3px}.heat button{border-radius:4px;background:hsl(calc(213.33deg + var(--shift,0deg)) 33.33% 94.71% / 1.0)}.heat [data-level="1"]{background:hsl(calc(214.74deg + var(--shift,0deg)) 90.48% 87.65% / 1.0)}.heat [data-level="2"]{background:hsl(calc(213.16deg + var(--shift,0deg)) 85.07% 73.73% / 1.0)}.heat [data-level="3"]{background:hsl(calc(212.36deg + var(--shift,0deg)) 76.74% 57.84% / 1.0)}.heat [data-level="4"]{background:hsl(calc(214.55deg + var(--shift,0deg)) 66.0% 39.22% / 1.0)}.heat [aria-pressed=true]{outline:2px solid hsl(calc(213.22deg + var(--shift,0deg)) 54.75% 43.33% / 1.0);outline-offset:-2px}.rank{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:12px;font-size:14px}.rank i{grid-column:span 2;height:6px;background:hsl(calc(216.0deg + var(--shift,0deg)) 51.72% 94.31% / 1.0);border-radius:6px;overflow:hidden}.rank i:before{content:"";display:block;background:hsl(calc(213.53deg + var(--shift,0deg)) 48.11% 58.43% / 1.0);width:var(--amount);height:100%;animation:grow .35s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.rank i:before{animation:none}}
+.overdue summary{cursor:pointer;list-style:none}.overdue summary::-webkit-details-marker{display:none}.overdue .rule,.hint{font-size:13px;color:hsl(calc(215.29deg + var(--shift,0deg)) 14.66% 45.49% / 1.0)}.rule{display:block;margin-top:8px}.hint i{font-style:normal;display:inline-block}.overdue[open] .hint i{transform:rotate(180deg)}.overdue ul{padding:0;margin:15px 0 0;list-style:none}.overdue li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid hsl(calc(215.0deg + var(--shift,0deg)) 31.58% 92.55% / 1.0);overflow-wrap:anywhere}.overdue li b{font-size:13px;color:#956122}.overdue li small{grid-column:span 2}
+.overdue details>summary.rank{display:grid;padding:5px 0}.chev{display:inline-block;color:hsl(calc(215.0deg + var(--shift,0deg)) 15.25% 46.27% / 1.0)}.overdue details[open] .chev{transform:rotate(180deg)}.overdue li{display:block;padding:0}.jumpTask{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:11px 0}.jumpTask small{grid-column:span 2}
+dialog:has(#task){position:fixed;inset:auto 0 var(--kb,0px);margin:0 auto;width:min(100%,520px);max-width:100%;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -6px 32px hsl(calc(213.33deg + var(--shift,0deg)) 36.0% 19.61% / 0.125);max-height:min(65dvh,var(--visible,65dvh));overflow:auto}dialog:has(#task)::backdrop{background:hsl(calc(216.36deg + var(--shift,0deg)) 37.08% 17.45% / 0.212);backdrop-filter:none}dialog:has(#task) h2{font-size:14px;color:hsl(calc(216.77deg + var(--shift,0deg)) 13.3% 45.69% / 1.0)}#task #name{border:0;background:white;font-size:19px;padding:10px 0 14px;outline-offset:1px}#task label[hidden]{display:none}#task label{margin:8px 0 0}#task .task-tools{display:flex;align-items:center;gap:5px}#task .task-tools button{font-size:14px;padding:8px;border-radius:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#task [data-field]{background:hsl(calc(216.0deg + var(--shift,0deg)) 71.43% 95.88% / 1.0);color:hsl(calc(213.4deg + var(--shift,0deg)) 49.74% 38.24% / 1.0);min-width:0}#task [aria-expanded=true]{background:hsl(calc(212.57deg + var(--shift,0deg)) 100.0% 93.14% / 1.0)}#task .primary{margin-left:auto;flex-shrink:0}#task #del{font-size:12px;padding:7px 0 0}
+#task #name:focus{outline:none;border:0;box-shadow:none}.defaultSetting{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid hsl(calc(214.29deg + var(--shift,0deg)) 29.17% 90.59% / 1.0);border-radius:14px;padding:12px 14px}.defaultSetting select{width:auto;max-width:48%}
+.due{text-align:right}.due time{display:block;color:hsl(calc(214.91deg + var(--shift,0deg)) 29.41% 36.67% / 1.0);font-variant-numeric:tabular-nums;font-weight:600;margin-bottom:2px}
+dialog:has(#task) #close{display:none}#months{scrollbar-width:none}#months::-webkit-scrollbar{display:none;width:0;height:0}
+.palette,.clockactions,.clockpick{display:flex;gap:8px;align-items:center}.palette{flex-wrap:wrap}.palette button,.clockactions button{background:white;border-radius:9px;padding:8px}.palette button:before{content:"";display:inline-block;background:var(--swatch);border-radius:50%;width:12px;height:12px;margin-right:5px}.palette [aria-pressed=true]{outline:2px solid var(--swatch)}.clockpick{margin:10px 0 4px}.clockactions{justify-content:space-between}.clockactions button{color:var(--ink,#425979)}
+#task .task-tools button[data-field]{position:relative;flex:none;min-width:42px;height:41px;font-size:21px;padding:6px 8px}
+#task .task-tools .configured:after{content:"";position:absolute;right:5px;top:4px;width:6px;height:6px;border-radius:50%;background:hsl(calc(215deg + var(--shift,0deg)) 70% 46%)}
+.overdueToolbar,.overdueItem{background:white;border:1px solid hsl(calc(215deg + var(--shift,0deg)) 22% 88%);border-radius:16px;padding:12px;margin:12px 0}
+.overdueToolbar .line+ .line{margin-top:9px}.overdueItem .panel{border:0}.overdueItem .row{padding:8px 0}.overdueItem .selectTask{display:flex;align-items:center;flex-direction:row;gap:7px;margin:0;color:#966020;font-size:13px}.selectTask input{width:17px;height:17px;margin:0;accent-color:hsl(calc(215deg + var(--shift,0deg)) 70% 46%)}
+.rescheduleActions{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap}.rescheduleActions button{font-size:13px;padding:6px 9px;border-radius:8px}.deadlineNote{font-size:12px;color:#7c6a57;display:block;margin-top:8px}
+#task [hidden]{display:none!important}.repeatPanel{margin-top:8px}.repeatLabel{display:block;color:#657184;font-size:14px;margin-bottom:5px}.repeatPanel small{display:block;margin-top:6px}.intervalRow,.repeatDateInput{display:flex;gap:8px;align-items:center;margin:8px 0}.intervalRow input{width:80px}.repeatDateInput input{flex:1;min-width:0}.repeatDateInput button{flex:none;font-size:13px}.repeatDays{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.repeatDays button{font-size:13px;padding:7px 8px}.repeatDays button[aria-pressed=true]{background:hsl(calc(215deg + var(--shift,0deg)) 70% 46%);color:white}.abandonedCheck{background:#eef0f3;border-color:#9ca5b2;color:#737d8b;font-size:20px;line-height:1}.abandonedText{color:#89929d!important;text-decoration:line-through}.quickactions{display:flex;flex:none;gap:3px;align-self:center}.quickactions button{font-size:12px;padding:5px 6px}.quickabandon,.abandonAction{color:#697381;background:#edf0f3;border-radius:7px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.metrics strong{font-size:23px}.metrics small{font-size:12px}
+</style><main><header><div><div class="titleline"><h1 id="heading"></h1><div id="views" class="switch" role="group" aria-label="日历视图" hidden><button data-mode="week" aria-label="周日历，再点回到当周" title="再点回到当周">周</button><button data-mode="month" aria-label="月日历，再点回到今天" title="再点回到今天">月</button></div></div><p id="subtitle"></p></div><button class="soft" id="filter"></button></header><div id="body"></div></main><button id="add" aria-label="新增任务">+</button><nav></nav><dialog><div class="line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">✕</button></div><div id="fields"></div></dialog><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),key='daily-planner-v1';
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),date=s=>new Date(s+'T12:00:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)},today=()=>iso(new Date()),uid=()=>crypto.randomUUID(),week='一二三四五六日';
+let selected=today(),tab=0,tag='',expanded=false,month=selected.slice(0,7);
+const paths=['M3 10l9-7 9 7v10h-6v-7H9v7H3z','M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z M12 7v5l3 2','M3 5h18v16H3z M3 10h18 M7 3v4 M17 3v4','M15.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0 M3 21a9 8 0 0 1 18 0z','M3 4h8l10 10-7 7L3 10z M7 7h.1'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+let state={tags:['学习','工作','生活'],tasks:['整理实验数据','阅读一篇文献','完成课程作业','去超市买菜','整理明日计划','预约图书馆座位'].map((name,i)=>({id:uid(),name,tag:['工作','学习','学习','生活','生活','学习'][i],day:shift(selected,i===5?-1:0),due:i===1?shift(selected,3):i===2?shift(selected,8):'',done:i===0||i===3}))};
+try{let saved=localStorage.getItem(key);if(saved)state=JSON.parse(saved)}catch{}function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('浏览器未能保存更改，请检查存储权限。')}render()}
+const repeatOptions={'':'不重复',daily:'每天',weekdays:'工作日',weekly:'每周',monthly:'每月',yearly:'每年',custom:'自定义'};
+const weekdayNames=['日','一','二','三','四','五','六'];
+const isPending=t=>!t.done&&!t.abandoned;
+function repeatDescription(t){
+  if(t.repeat!=='custom')return repeatOptions[t.repeat]||'';
+  if(t.repeatMode==='week')return '每周'+(t.repeatDays||[]).map(n=>weekdayNames[n]).join('、');
+  if(t.repeatMode==='dates')return '指定日期';
+  return '每隔 '+(t.repeatEvery||1)+' 天';
+}
+function nextRepeatDay(task){
+  const start=task.day, limit=start>today()?start:today();
+  let next=start;
+  if(task.repeat==='custom'){
+    if(task.repeatMode==='dates')return (task.repeatDates||[]).filter(d=>d>limit).sort()[0]||'';
+    if(task.repeatMode==='week'){
+      const days=task.repeatDays||[];
+      for(let i=1;i<=7;i++){const d=shift(limit,i);if(days.includes(date(d).getDay()))return d}
+      return '';
+    }
+    const interval=Math.max(1,Number(task.repeatEvery)||1);
+    const elapsed=Math.round((date(limit)-date(start))/86400000);
+    return shift(start,interval*(Math.floor(elapsed/interval)+1));
+  }
+  if(task.repeat==='monthly'||task.repeat==='yearly'){
+    const anchor=task.repeatAnchor||date(start).getDate();
+    const stride=task.repeat==='yearly'?12:1;
+    let d=date(start);
+    do{
+      d.setDate(1);d.setMonth(d.getMonth()+stride);
+      d.setDate(Math.min(anchor,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));
+      next=iso(d);
+    }while(next<=limit);
+  }else if(task.repeat==='daily'){
+    next=shift(limit,1);
+  }else if(task.repeat==='weekdays'){
+    next=shift(limit,1);
+    while([0,6].includes(date(next).getDay()))next=shift(next,1);
+  }else{
+    const elapsed=Math.round((date(limit)-date(start))/86400000);
+    next=shift(start,7*(Math.floor(elapsed/7)+1));
+  }
+  return next;
+}
+function setTaskStatus(task,status){
+  task.done=status==='done';
+  task.abandoned=status==='abandoned';
+  if(!isPending(task)&&task.repeat&&repeatOptions[task.repeat]&&!task.repeatNext){
+    const next=nextRepeatDay(task);
+    if(!next)return;
+    const offset=task.due?Math.round((date(task.due)-date(task.day))/86400000):null;
+    const occurrence={id:uid(),name:task.name,day:next,due:offset===null?'':shift(next,offset),tag:task.tag,time:task.time||'',done:false,repeat:task.repeat,repeatAnchor:task.repeatAnchor||date(task.day).getDate(),repeatMode:task.repeatMode,repeatEvery:task.repeatEvery,repeatDays:task.repeatDays,repeatDates:task.repeatDates};
+    task.repeatNext={id:occurrence.id,snapshot:JSON.stringify(occurrence)};
+    state.tasks.push(occurrence);
+  }else if(isPending(task)&&task.repeatNext){
+    const occurrence=state.tasks.find(t=>t.id===task.repeatNext.id);
+    if(!occurrence||JSON.stringify(occurrence)===task.repeatNext.snapshot){
+      if(occurrence)state.tasks=state.tasks.filter(t=>t.id!==occurrence.id);
+      delete task.repeatNext;
+    }
+  }
+}
+function toggleTask(task){
+  setTaskStatus(task,isPending(task)?'done':'pending');save();
+}
+function rescheduleTask(task,day){
+  if(task.day!==day){
+    task.day=day;
+    if(['monthly','yearly'].includes(task.repeat))task.repeatAnchor=date(day).getDate();
+  }
+}
+function deadline(s){if(!s)return '';let n=Math.round((date(s)-date(today()))/86400000);return n<0?'已逾期 '+(-n)+' 天':n===0?'今天截止':n<=5?'剩 '+n+' 天':s.replaceAll('-','/')}
+const names=['今天','过期','日历','我的'],visible=()=>state.tasks.filter(t=>!tag||t.tag===tag);
+function statusCircle(t){
+  return '<button aria-label="'+(t.abandoned?'恢复任务':t.done?'标为未完成':'完成任务')+'" class="check '+(t.abandoned?'abandonedCheck':t.done?'checked':'')+'" data-check="'+t.id+'">'+(t.abandoned?'×':t.done?'✓':'')+'</button>';
+}
+function rows(list){return '<div class="panel">'+(list.map(t=>'<div class="row">'+statusCircle(t)+'<button class="edit" data-edit="'+t.id+'"><span class="'+(t.abandoned?'abandonedText':t.done?'done':'')+'">'+esc(t.name)+'</span><small>'+esc(t.tag||'无标签')+(t.abandoned?' · 已放弃':'')+(t.repeat?' · 🔁 '+esc(repeatDescription(t)):'')+'</small></button><span class="due '+(t.abandoned?'abandonedText':'')+'">'+(t.time?'<time>'+esc(t.time)+'</time>':'')+deadline(t.due)+'</span></div>').join('')||'<div class="empty">暂无任务</div>')+'</div>'}
+let calendarMode='week';
+function monthOffset(id,n){
+  const d=date(id+'-01');
+  d.setMonth(d.getMonth()+n);
+  return iso(d).slice(0,7);
+}
+let openDay='', monthAnchor='';
+function dayTile(s,list){
+  const tasks=list.filter(t=>t.day===s);
+  const chips=tasks.slice(0,4).map(t=>'<span data-task="'+t.id+'" class="preview '+(t.abandoned?'abandonedText':t.done?'finished':'')+'">'+(t.abandoned?'× ':'')+esc(t.name)+'</span>').join('');
+  return '<button class="tile '+(s===openDay?'picked':s===today()?'current':'')+'" data-calday="'+s+'" aria-label="'+s+'，'+tasks.length+' 项任务"><b>'+date(s).getDate()+'</b>'+chips+(tasks.length>4?'<small>+'+(tasks.length-4)+'</small>':'')+'</button>';
+}
+function monthBlock(id,list){
+  const first=id+'-01';
+  let cells='';
+  // Assign each Sunday–Saturday row to the month containing its Sunday.
+  for(let start=shift(first,(7-date(first).getDay())%7);start.slice(0,7)===id;start=shift(start,7)){
+    const days=Array.from({length:7},(_,i)=>shift(start,i));
+    const expanded=days.includes(openDay);
+    cells+='<div class="monthweek '+(expanded?'opened':'')+'">'+days.map(d=>dayTile(d,list)).join('')+'</div>';
+    if(expanded)cells+='<div class="daydetail">'+rows(list.filter(t=>t.day===openDay))+'</div>';
+  }
+  return '<section data-period="'+id+'"><h3>'+Number(id.slice(5))+'月 <small>'+id.slice(0,4)+'</small></h3>'+cells+'</section>';
+}
+function mountMonths(list){
+  const box=$('#months');
+  for(let i=-2;i<=2;i++)box.insertAdjacentHTML('beforeend',monthBlock(monthOffset(month,i),list));
+  const focus=box.querySelector('[data-calday="'+(openDay||monthAnchor)+'"]');
+  box.scrollTop=focus?focus.parentElement.offsetTop-focus.closest('section').querySelector('h3').offsetHeight:box.children[2].offsetTop;
+  monthAnchor='';
+  box.onscroll=()=>{
+    const first=box.firstElementChild,last=box.lastElementChild;
+    if(box.scrollTop<80){
+      const before=box.scrollHeight;
+      box.insertAdjacentHTML('afterbegin',monthBlock(monthOffset(first.dataset.period,-1),list));
+      box.scrollTop+=box.scrollHeight-before;
+    }else if(box.scrollHeight-box.scrollTop-box.clientHeight<120){
+      box.insertAdjacentHTML('beforeend',monthBlock(monthOffset(last.dataset.period,1),list));
+    }
+    const active=[...box.children].find(el=>el.offsetTop+el.offsetHeight>box.scrollTop+10);
+    if(active)month=active.dataset.period;
+  };
+}
+function markedNumber(day,list){
+  const now=today();
+  let status='',label='';
+  if(day===now){status='isToday';label='今天'}
+  else if(day<now&&list.some(t=>t.day===day&&isPending(t))){status='unfinished';label='有未完成任务'}
+  else if(day>now&&list.some(t=>t.day===day&&!t.abandoned)){status='scheduled';label='有已安排任务'}
+  return '<span class="daynum '+status+'"'+(label?' title="'+label+'"':'')+'>'+date(day).getDate()+(label?'<span class="sr">'+label+'</span>':'')+'</span>';
+}
+function calendarView(list){
+  const labels='<div class="weeklabels">'+[...week].map(w=>'<span>'+w+'</span>').join('')+'</div>';
+  if(calendarMode==='month')return '<div class="weeklabels">'+[...'日一二三四五六'].map(w=>'<span>'+w+'</span>').join('')+'</div>'+'<div id="months" tabindex="0" aria-label="上下滚动浏览月份"></div>';
+  const mon=shift(selected,-((date(selected).getDay()+6)%7));
+  const range=s=>date(s).toLocaleDateString('zh-CN',{month:'short',day:'numeric'});
+  const first=selected.slice(0,7)+'-01';
+  const start=shift(first,-((date(first).getDay()+6)%7));
+  const next=monthOffset(first.slice(0,7),1)+'-01';
+  let mini=[...week].map(w=>'<small>'+w+'</small>').join('');
+  for(let i=0;i<42;i++){
+    const d=shift(start,i);
+    if(i%7===0&&d>=next)break;
+    const style=d>=mon&&d<=shift(mon,6)?'highlight':d.slice(0,7)!==first.slice(0,7)?'muted':'';
+    mini+='<button class="'+style+'" data-calday="'+d+'" title="'+d+'">'+markedNumber(d,list)+'</button>';
+  }
+  const cells=[...week].map((w,i)=>{
+    const d=shift(mon,i);
+    const tasks=list.filter(t=>t.day===d).map(t=>'<div class="entry">'+statusCircle(t)+'<button class="edit '+(t.abandoned?'abandonedText':t.done?'done':'')+'" data-edit="'+t.id+'">'+esc(t.name)+'</button></div>').join('');
+    return '<section data-drop="'+d+'" class="weekcell '+(d===today()?'todayCell':'')+'"><button class="datehead" data-day="'+d+'">'+markedNumber(d,list)+' 周'+w+'</button>'+tasks+'</section>';
+  }).join('');
+  return '<div class="weeknav"><button data-step="-7" aria-label="上一周">‹</button><strong>'+range(mon)+' — '+range(shift(mon,6))+'</strong><button data-step="7" aria-label="下一周">›</button></div><div class="weekboard"><section class="weekcell"><div class="minimonth">'+mini+'</div></section>'+cells+'</div>';
+}
+let heatDay=today(),heatWeeks=8;
+function dashboard(list){
+  const now=today(),done=list.filter(t=>t.done),late=list.filter(t=>isPending(t)&&((t.due||t.day)<now));
+  const planned=list.filter(t=>t.day===now),finished=planned.filter(t=>t.done).length;
+  const rate=planned.length?Math.round(finished*100/planned.length):0;
+  const start=shift(now,-((date(now).getDay()+6)%7)-7*(heatWeeks-1));
+  if(heatDay<start||heatDay>now)heatDay=now;
+  const counts=new Map(),tags=new Map();
+  for(const t of done)counts.set(t.day,(counts.get(t.day)||0)+1);
+  for(const t of late){const name=t.tag||'无标签';tags.set(name,(tags.get(name)||0)+1)}
+  const ranking=[...tags].sort((a,b)=>b[1]-a[1]);
+  const cells=Array.from({length:heatWeeks*7},(_,i)=>{
+    const d=shift(start,i),n=counts.get(d)||0;
+    return '<button data-heat="'+d+'" data-level="'+Math.min(4,n)+'" aria-pressed="'+(d===heatDay)+'" title="'+d+' · 完成 '+n+' 项" '+(d>now?'disabled':'')+'></button>';
+  }).join('');
+  const sorted=late.sort((a,b)=>(a.due||a.day).localeCompare(b.due||b.day)||a.name.localeCompare(b.name,'zh-CN'));
+  const groups=ranking.map(([name,n])=>{
+    const items=sorted.filter(t=>(t.tag||'无标签')===name).map(t=>{
+      const since=t.due||t.day;
+      const days=Math.round((date(now)-date(since))/86400000);
+      return '<li><button class="jumpTask" data-jump="'+t.id+'"><strong>'+esc(t.name)+'</strong><b>延期 '+days+' 天</b><small>'+(t.due?'截止':'安排')+'于 '+since+'</small></button></li>';
+    }).join('');
+    return '<details><summary class="rank"><span>'+esc(name)+'</span><b>'+n+' 项 <span class="chev">⌄</span></b><i style="--amount:'+100*n/ranking[0][1]+'%"></i></summary><ul>'+items+'</ul></details>';
+  }).join('');
+  const overdue='<section class="statcard overdue"><div class="line"><h3>当前延期 · 标签排行</h3><span class="hint">'+late.length+' 项</span></div><span class="rule">有截止日期按截止日判断，其余按安排日判断。</span>'+(groups||'<p>当前没有延期任务</p>')+'</section>';
+  return '<h2>今日任务</h2><div class="metrics">'+[['已完成',finished],['未完成',planned.filter(isPending).length],['已放弃',planned.filter(t=>t.abandoned).length],['完成率',rate+'%']].map(([label,n])=>'<div><small>'+label+'</small><strong>'+n+'</strong></div>').join('')+'</div>'+overdue+'<section class="statcard"><div class="line"><h3>完成热力图</h3><select aria-label="热力图范围" id="heatWeeks"><option value="4">近 4 周</option><option value="8">近 8 周</option><option value="12">近 12 周</option></select></div><p>按安排日期统计已完成任务，颜色越深，完成越多。</p><div class="heatlayout"><div class="heatlabels"><span>一</span><span>四</span><span>日</span></div><div class="heat" style="--weeks:'+heatWeeks+'">'+cells+'</div></div><p aria-live="polite">'+heatDay+' · 完成 '+(counts.get(heatDay)||0)+' 项</p></section><h2>我的标签</h2><label class="defaultSetting">新增任务默认标签<select id="defaultTag"><option value="">不设置</option>'+state.tags.map(g=>'<option value="'+esc(g)+'" '+(state.defaultTag===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></label><button class="soft" id="manage">管理标签 · '+state.tags.length+'</button>'+palettePicker();
+}
+document.addEventListener('change',e=>{if(e.target.id==='defaultTag'){state.defaultTag=e.target.value;save()}else if(e.target.id==='heatWeeks'){heatWeeks=Number(e.target.value);render()}});
+const palettes={blue:['晴空蓝','0deg'],green:['松石绿','-58deg'],purple:['藤紫','54deg'],rose:['玫瑰粉','125deg']};
+function palettePicker(){return '<h2>界面配色</h2><div class="palette">'+Object.entries(palettes).map(([key,[name,shift]])=>'<button data-palette="'+key+'" aria-pressed="'+(key===(state.palette||'blue'))+'" style="--swatch:hsl(calc(215deg + '+shift+') 55% 45%)">'+name+'</button>').join('')+'</div>'}
+let overdueSelected=new Set();
+const isOverdue=t=>isPending(t)&&(t.day<today()||(t.due&&t.due<today()));
+function overdueView(list){
+  const pending=list.filter(isOverdue).sort((a,b)=>{
+    const p=t=>t.due&&t.due<t.day?t.due:t.day;
+    return p(a).localeCompare(p(b));
+  });
+  const ids=new Set(pending.map(t=>t.id));
+  overdueSelected=new Set([...overdueSelected].filter(id=>ids.has(id)));
+  const n=overdueSelected.size;
+  const actions='<button class="chip" data-overdue-date="today">今天</button><button class="chip" data-overdue-date="tomorrow">明天</button><button class="chip" data-overdue-date="custom">选日期</button><button class="chip abandonAction" data-overdue-date="abandon">放弃</button>';
+  const toolbar='<div class="overdueToolbar"><div class="line"><strong>待处理 '+pending.length+' 项</strong><button id="selectOverdue" class="soft">'+(n===pending.length&&n?'取消全选':'全选')+'</button></div><div class="line"><small>已选 '+n+' 项</small><div class="rescheduleActions">'+actions+'</div></div></div>';
+  const cards=pending.map(t=>{
+    const reason=t.due&&t.due<today()?'截止日期已过': '安排日期已过';
+    const delay=Math.round((date(today())-date(t.due&&t.due<t.day?t.due:t.day))/86400000);
+    const controls='<div class="rescheduleActions" data-reschedule-id="'+t.id+'"><button class="chip" data-overdue-date="today">今天</button><button class="chip" data-overdue-date="tomorrow">明天</button><button class="chip" data-overdue-date="custom">选日期</button><button class="chip abandonAction" data-overdue-date="abandon">放弃</button></div>';
+    return '<article class="overdueItem"><div class="line"><label class="selectTask"><input type="checkbox" data-pick-overdue="'+t.id+'" '+(overdueSelected.has(t.id)?'checked':'')+'><span>'+reason+' · '+delay+' 天</span></label><small>'+t.day.slice(5).replace('-','/')+'</small></div>'+rows([t])+controls+(t.day>=today()?'<small class="deadlineNote">已安排至 '+t.day+'，截止日期仍已过期</small>':'')+'</article>';
+  }).join('');
+  return pending.length?toolbar+cards+'<p class="deadlineNote">快速改期只修改安排日期。截止日期可点任务单独修改。</p>':'<div class="panel empty">暂无过期任务</div>';
+}
+function applyOverdueDate(ids,day){
+  if(!day||day<today())return;
+  for(const task of state.tasks)if(ids.includes(task.id))rescheduleTask(task,day);
+  overdueSelected.clear();save();
+}
+function chooseOverdueDate(ids){
+  modal('重新安排','<form id="reschedule"><label>新安排日期<input type="date" required id="newDay" min="'+today()+'" value="'+today()+'"></label><button class="primary">确定</button></form>');
+  $('#reschedule').onsubmit=e=>{e.preventDefault();const day=$('#newDay').value;if(day<today())return;dialog.close();applyOverdueDate(ids,day)};
+}
+document.addEventListener('change',e=>{
+  const id=e.target.dataset.pickOverdue;
+  if(id){if(e.target.checked)overdueSelected.add(id);else overdueSelected.delete(id);render()}
+});
+function render(){document.documentElement.style.setProperty('--shift',(palettes[state.palette]||palettes.blue)[1]);let list=visible().sort((a,b)=>Number(!isPending(a))-Number(!isPending(b))),day=list.filter(t=>t.day===selected),late=list.filter(t=>isPending(t)&&t.day<today()&&t.day!==selected);
+$('#views').hidden=tab!==2;
+for(const button of $('#views').children)button.setAttribute('aria-pressed',button.dataset.mode===calendarMode);
+$('#heading').textContent=tab===0?(selected===today()?'今天':'日计划'):names[tab];$('#subtitle').textContent=date(selected).toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});$('#filter').innerHTML=icon(4)+' '+esc(tag||'标签');$('nav').innerHTML=names.map((n,i)=>'<button class="'+(i===tab?'on':'')+'" data-tab="'+i+'">'+icon(i)+n+'</button>').join('');
+let html='';if(tab===0){let mon=shift(selected,-((date(selected).getDay()+6)%7));html='<div class="week">'+[...week].map((w,i)=>{let s=shift(mon,i);return '<button data-day="'+s+'" class="day '+(s===selected?'active':'')+'"><small>'+w+'</small><b>'+markedNumber(s,list)+'</b></button>'}).join('')+'</div><h2>任务清单</h2>'+rows(day)+'<button class="fold" id="fold" aria-expanded="'+expanded+'">'+(expanded?'▾':'▸')+'　待重新安排 · '+late.length+' 项</button>'+(expanded?rows(late):'')}
+if(tab===1)html=overdueView(list);
+if(tab===2)html=calendarView(list);
+if(tab===3)html=dashboard(list);$('#body').innerHTML=html;if(tab===3)$('#heatWeeks').value=heatWeeks;if(tab===2&&calendarMode==='month')mountMonths(list)}
+const dialog=$('dialog');function modal(title,html){$('#modalTitle').textContent=title;$('#fields').innerHTML=html;if(!dialog.open)dialog.showModal()}$('#close').onclick=()=>dialog.close();
+function positionTaskSheet(){
+  const view=window.visualViewport;
+  if(!view)return;
+  dialog.style.setProperty('--kb',Math.max(0,innerHeight-view.height-view.offsetTop)+'px');
+  dialog.style.setProperty('--visible',view.height+'px');
+}
+window.visualViewport?.addEventListener('resize',positionTaskSheet);
+window.visualViewport?.addEventListener('scroll',positionTaskSheet);
+positionTaskSheet();
+function editor(id){let t=state.tasks.find(x=>x.id===id)||{name:'',day:selected,due:'',tag:state.defaultTag||tag};modal(id?'编辑任务':'新增任务','<form id="task"><input id="name" aria-label="任务名称" placeholder="准备做什么？" required maxlength="160" value="'+esc(t.name)+'" autofocus><div class="task-tools"><button type="button" data-field="day"></button><button type="button" data-field="taskTime"></button><button type="button" data-field="due"></button><button type="button" data-field="taskTag"></button><button type="button" data-field="repeat"></button></div><label hidden>安排日期<input id="day" required type="date" value="'+t.day+'"></label><div class="timepanel" hidden><input id="taskTime" type="hidden" value="'+esc(t.time||'')+'"><div class="clockpick"><select id="hour" aria-label="小时"></select>：<select id="minute" aria-label="分钟"></select></div><div class="clockactions"><button type="button" id="restoreTime">还原</button><button type="button" id="allDay">全天</button><button type="button" id="doneTime">完成</button></div></div><label hidden>截止日期（可选）<input id="due" type="date" value="'+t.due+'"></label><label hidden>标签<select id="taskTag"><option value="">无标签</option>'+state.tags.map(g=>'<option '+(g===t.tag?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></label><div class="repeatPanel" hidden><span class="repeatLabel">重复频率</span><select aria-label="重复频率" id="repeat">'+Object.entries(repeatOptions).map(([value,label])=>'<option value="'+value+'" '+((t.repeat||'')===value?'selected':'')+'>'+label+'</option>').join('')+'</select><div id="customRepeat" hidden><label>重复方式<select id="repeatMode"><option value="interval">每隔几天</option><option value="week">每周指定日期</option><option value="dates">自选具体日期</option></select></label><div id="repeatInterval" class="intervalRow"><span>每隔</span><input id="repeatEvery" aria-label="间隔天数" type="number" min="1" max="3650" step="1" value="1"><span>天重复一次</span></div><div id="repeatWeek" hidden><div id="repeatDays" class="repeatDays"></div></div><div id="repeatDates" hidden><div class="repeatDateInput"><input id="repeatDate" type="date" aria-label="选择重复日期"><button type="button" id="addRepeatDate" class="soft">添加</button></div><div id="dateChips" class="repeatDays"></div><small>从安排日之后选择具体日期。</small></div></div><small>完成或放弃本次后自动安排下一次。</small></div>'+(id?'<button type="button" class="danger" id="del">删除任务</button>':'')+'</form>');
+  const clock=$('#taskTime'),original=clock.value;
+  function syncClock(){
+    const parts=(clock.value||'09:00').split(':');$('#hour').value=parts[0];$('#minute').value=parts[1];
+  }
+  for(const [field,count] of [['hour',24],['minute',60]]){
+    const pick=$('#'+field);
+    pick.innerHTML=Array.from({length:count},(_,i)=>'<option>'+String(i).padStart(2,'0')+'</option>').join('');
+    pick.onchange=()=>{clock.value=$('#hour').value+':'+$('#minute').value;refreshTools()};
+  }
+  syncClock();
+  function closeClock(){clock.parentElement.hidden=true;refreshTools()}
+  $('#restoreTime').onclick=()=>{clock.value=original;syncClock();closeClock()};
+  $('#allDay').onclick=()=>{clock.value='';syncClock();closeClock()};
+  $('#doneTime').onclick=()=>{clock.value=$('#hour').value+':'+$('#minute').value;closeClock()};
+  const repeat=$('#repeat'), mode=$('#repeatMode'),every=$('#repeatEvery');
+  mode.value=t.repeatMode||'interval';every.value=t.repeatEvery||1;
+  const pickedDays=new Set(t.repeatDays||[date(t.day).getDay()]);
+  let pickedDates=[...(t.repeatDates||[])];
+  function drawDays(){
+    $('#repeatDays').innerHTML=[1,2,3,4,5,6,0].map(n=>'<button type="button" class="chip" data-repeat-day="'+n+'" aria-pressed="'+pickedDays.has(n)+'">周'+weekdayNames[n]+'</button>').join('');
+    $('#repeatDays').querySelectorAll('button').forEach(b=>b.onclick=()=>{const day=Number(b.dataset.repeatDay);if(pickedDays.has(day))pickedDays.delete(day);else pickedDays.add(day);drawDays()});
+  }
+  function drawDates(){
+    $('#dateChips').innerHTML=pickedDates.map(d=>'<button type="button" class="chip" data-repeat-remove="'+d+'">'+d+' ×</button>').join('');
+    $('#dateChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickedDates=pickedDates.filter(d=>d!==b.dataset.repeatRemove);drawDates()});
+  }
+  function updateRepeat(){
+    const custom=repeat.value==='custom';
+    $('#customRepeat').hidden=!custom;
+    $('#repeatInterval').hidden=mode.value!=='interval';
+    $('#repeatWeek').hidden=mode.value!=='week';
+    $('#repeatDates').hidden=mode.value!=='dates';
+    every.disabled=!custom||mode.value!=='interval';
+    $('#repeatDate').disabled=!custom||mode.value!=='dates';
+    $('#repeatDate').min=shift($('#day').value,1);
+  }
+  $('#addRepeatDate').onclick=()=>{
+    const field=$('#repeatDate'),d=field.value;
+    if(!d||!field.reportValidity())return;
+    if(!pickedDates.includes(d))pickedDates.push(d);
+    pickedDates.sort();field.value='';drawDates();
+  };
+  repeat.onchange=mode.onchange=updateRepeat;
+  $('#day').addEventListener('change',updateRepeat);
+  drawDays();drawDates();updateRepeat();
+  const buttons=[...dialog.querySelectorAll('[data-field]')];
+  function refreshTools(){
+    const d=$('#day').value,due=$('#due').value;
+    const text=[d===today()?'今天':d.slice(5).replace('-','/'),$('#taskTime').value||'时间',due?'截止 '+due.slice(5).replace('-','/'):'截止日期',$('#taskTag').value||'无标签',repeatOptions[$('#repeat').value]];
+    buttons.forEach((button,i)=>{
+      const label=['安排日期','安排时间','截止日期','标签','重复'][i]+'：'+text[i];
+      button.textContent=['📅','🕒','🏁','🏷️','🔁'][i];button.title=label;button.setAttribute('aria-label',label);
+      button.classList.toggle('configured',[d!==today(),!!$('#taskTime').value,!!due,!!$('#taskTag').value,!!$('#repeat').value][i]);
+      button.setAttribute('aria-expanded',!$('#'+button.dataset.field).parentElement.hidden);
+    });
+  }
+  buttons.forEach(button=>{button.onclick=()=>{
+    const input=$('#'+button.dataset.field),opening=input.parentElement.hidden;
+    buttons.forEach(b=>$('#'+b.dataset.field).parentElement.hidden=true);
+    input.parentElement.hidden=!opening;refreshTools();if(opening)(input===clock?$('#hour'):input).focus();
+  }});
+  $('#task').oninput=refreshTools;
+  $('#task').addEventListener('invalid',e=>{if(e.target.closest('label')){e.target.parentElement.hidden=false;refreshTools()}},true);
+  refreshTools();$('#name').focus();
+  const form=$('#task');
+  function finish(){
+    if(!dialog.open)return;
+    const name=$('#name').value.trim();
+    if(!name&&!id){dialog.close();return}
+    if(!name){$('#name').focus();$('#name').setCustomValidity('请输入任务名称');$('#name').reportValidity();$('#name').setCustomValidity('');return}
+    if(repeat.value==='custom'){
+      const valid=mode.value==='interval'?every.value!==''&&every.checkValidity():mode.value==='week'?pickedDays.size>0:pickedDates.length>0;
+      if(!valid){repeat.parentElement.hidden=false;updateRepeat();alert(mode.value==='interval'?'请输入有效的间隔天数':mode.value==='week'?'请至少选择一个星期几':'请至少添加一个具体日期');refreshTools();return}
+    }
+    if(!form.reportValidity())return;
+    const rule=$('#repeat').value;
+    if(t.repeat!==rule||t.day!==$('#day').value)t.repeatAnchor=date($('#day').value).getDate();
+    Object.assign(t,{name,day:$('#day').value,time:$('#taskTime').value,due:$('#due').value,tag:$('#taskTag').value,repeat:rule,repeatMode:mode.value,repeatEvery:Number(every.value)||1,repeatDays:[...pickedDays],repeatDates:pickedDates});
+    if(!id)state.tasks.push({...t,id:uid(),done:false});
+    dialog.close();save();
+  }
+  form.onsubmit=e=>{e.preventDefault();finish()};
+  form.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='name'){e.preventDefault();finish()}};
+  dialog.onclick=e=>{if(dialog.open&&$('#task')===form&&!e.target.closest('input,button,select,label,option,.repeatPanel'))finish()};
+  dialog.oncancel=e=>{if($('#task')===form){e.preventDefault();finish()}};
+  if(id)$('#del').onclick=()=>{if(confirm('删除这项任务？')){state.tasks=state.tasks.filter(x=>x.id!==id);dialog.close();save()}}}
+function tags(){modal('筛选标签','<div class="tags">'+['',...state.tags].map((g,i)=>'<button class="'+(g===tag?'primary':'chip')+'" data-tag="'+i+'">'+esc(g||'全部任务')+'</button>').join('')+'</div><button id="manage" class="soft">管理标签</button>')}
+function manage(){modal('管理标签','<div class="tags">'+state.tags.map((g,i)=>'<button class="chip" data-rename="'+i+'">'+esc(g)+' ✎</button>').join('')+'</div><button class="soft" id="newTag">新增标签</button>')}
+function tagForm(i){let old=state.tags[i];modal(old?'编辑标签':'新增标签','<form id="tagForm"><label>标签名称<input id="tagName" required maxlength="24" value="'+esc(old||'')+'"></label><button class="primary">保存</button></form>');$('#tagForm').onsubmit=e=>{e.preventDefault();let input=$('#tagName'),v=input.value.trim();if(!v||v!==old&&state.tags.includes(v)){input.setCustomValidity('请输入非空且不重复的名称');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}if(old){state.tags[i]=v;state.tasks.forEach(t=>{if(t.tag===old)t.tag=v});if(tag===old)tag=v;if(state.defaultTag===old)state.defaultTag=v}else state.tags.push(v);save();manage()}}
+function choose(s){selected=s;month=s.slice(0,7);tab=0;render()}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(b.id==='selectOverdue'){const items=visible().filter(isOverdue);if(overdueSelected.size===items.length)overdueSelected.clear();else overdueSelected=new Set(items.map(t=>t.id));render()}else if(d.overdueDate){const single=b.closest('[data-reschedule-id]');const ids=single?[single.dataset.rescheduleId]:[...overdueSelected];if(!ids.length){alert('请先选择要重新安排的任务');return}if(d.overdueDate==='abandon'){for(const task of [...state.tasks])if(ids.includes(task.id))setTaskStatus(task,'abandoned');overdueSelected.clear();save()}else if(d.overdueDate==='custom')chooseOverdueDate(ids);else applyOverdueDate(ids,d.overdueDate==='today'?today():shift(today(),1))}else if(d.palette){state.palette=d.palette;save()}else if(d.jump){const task=state.tasks.find(t=>t.id===d.jump);if(task){choose(task.day);document.querySelector('.row [data-edit="'+task.id+'"]')?.scrollIntoView({block:'center'})}}else if(d.heat){heatDay=d.heat;render()}else if(d.mode){if(calendarMode===d.mode){selected=today();window.scrollTo(0,0)}openDay='';monthAnchor=selected;calendarMode=d.mode;month=selected.slice(0,7);render()}else if(d.step){selected=shift(selected,+d.step);month=selected.slice(0,7);render()}else if(d.calday){if(calendarMode==='month'){selected=d.calday;month=selected.slice(0,7);monthAnchor=selected;openDay=openDay===selected?'':selected;render()}else{selected=d.calday;render()}}else if(d.day)choose(d.day);else if(d.tab!==undefined){openDay='';monthAnchor=selected;tab=+d.tab;if(!tab)selected=today();month=selected.slice(0,7);render()}else if(d.check){let t=state.tasks.find(t=>t.id===d.check);toggleTask(t)}else if(d.edit)editor(d.edit);else if(d.tag!==undefined){tag=['',...state.tags][+d.tag];dialog.close();render()}else if(d.rename!==undefined)tagForm(+d.rename);else if(d.month){let v=date(month+'-01');v.setMonth(v.getMonth()+Number(d.month));month=iso(v).slice(0,7);render()}else if(b.id==='newTag')tagForm(-1);else if(b.id==='manage')manage();else if(b.id==='filter')tags();else if(b.id==='fold'){expanded=!expanded;render()}else if(b.id==='add')editor()});
+let start;document.addEventListener('pointerdown',e=>{if(!tab&&!dialog.open&&e.isPrimary&&e.button===0)start=[e.clientX,e.clientY]});document.addEventListener('pointercancel',()=>start=null);document.addEventListener('pointerup',e=>{if(!start)return;let dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){document.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation()},{capture:true,once:true,signal:AbortSignal.timeout(350)});choose(shift(selected,dx<0?1:-1))}});render();
+let gesture=null, suppressClick=false;
+function hideDelete(){document.querySelector('.quickactions')?.remove()}
+function showDelete(row,id){
+  hideDelete();
+  const task=state.tasks.find(t=>t.id===id);
+  if(!task)return;
+  const menu=document.createElement('div');menu.className='quickactions';
+  const abandon=document.createElement('button');abandon.className='quickabandon';abandon.textContent=task.abandoned?'恢复':'放弃';
+  abandon.onclick=()=>{setTaskStatus(task,task.abandoned?'pending':'abandoned');save()};
+  const button=document.createElement('button');
+  button.className='quickdelete';button.textContent='删除';
+  button.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==id);save()};
+  menu.append(abandon,button);row.append(menu);
+}
+function endGesture(){
+  if(!gesture)return;
+  clearTimeout(gesture.timer);
+  cancelAnimationFrame(gesture.scrollFrame);gesture.row.classList.remove('moving');
+  gesture.target?.classList.remove('dropday');
+  gesture=null;
+}
+document.addEventListener('click',e=>{
+  if(suppressClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}
+},true);
+document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  suppressClick=false;
+  if(e.target.closest('.quickactions'))return;
+  hideDelete();
+  const row=e.target.closest('.row,.entry,.preview[data-task]');
+  const edit=row?.dataset.task||row?.querySelector('[data-edit]')?.dataset.edit;
+  if(!edit||dialog.open||e.target.closest('.check'))return;
+  start=null;
+  const g={row,id:edit,pointer:e.pointerId,x:e.clientX,y:e.clientY};
+  gesture=g;
+  if(row.matches('.row'))g.timer=setTimeout(()=>{g.held=true;showDelete(row,g.id)},480);
+});
+document.addEventListener('contextmenu',e=>{if(gesture)e.preventDefault()});
+document.addEventListener('pointermove',e=>{
+  const g=gesture;
+  if(!g||e.pointerId!==g.pointer)return;
+  if(!g.dragging&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;
+  clearTimeout(g.timer);
+  if(tab!==0&&tab!==2){endGesture();return}
+  g.yNow=e.clientY;
+  if(!g.dragging){
+    g.dragging=true;
+    function edgeScroll(){
+      const box=$('#months'),rect=box?.getBoundingClientRect();
+      const top=rect?.top||0,bottom=rect?.bottom||innerHeight-55;
+      const speed=g.yNow<top+36?-7:g.yNow>bottom-36?7:0;
+      if(speed)(box||document.scrollingElement).scrollBy(0,speed);
+      g.scrollFrame=requestAnimationFrame(edgeScroll);
+    }
+    edgeScroll();hideDelete();g.row.classList.add('moving');
+    if(g.row.isConnected&&g.row.hasPointerCapture?.(e.pointerId)===false){
+      try{g.row.setPointerCapture(e.pointerId)}catch{}
+    }
+  }
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.week [data-day],[data-drop],[data-calday]');
+  g.target?.classList.remove('dropday');g.target=target;target?.classList.add('dropday');
+});
+document.addEventListener('pointerup',e=>{
+  const g=gesture;if(!g||e.pointerId!==g.pointer)return;
+  suppressClick=!!(g.held||g.dragging);
+  const target=g.dragging&&document.elementFromPoint(e.clientX,e.clientY)?.closest('.week [data-day],[data-drop],[data-calday]');
+  endGesture();
+  if(target){const task=state.tasks.find(t=>t.id===g.id);if(task){rescheduleTask(task,target.dataset.day||target.dataset.drop||target.dataset.calday);if(tab===2&&calendarMode==='month'){openDay='';monthAnchor=task.day;month=task.day.slice(0,7)}save()}}
+});
+document.addEventListener('pointercancel',endGesture);
+window.addEventListener('blur',endGesture);
+</script></html>
